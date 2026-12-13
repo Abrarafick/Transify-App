@@ -1465,7 +1465,7 @@ def list_braille_samples():
     if os.path.exists(ann_dir):
         import glob
         import json
-        for json_path in glob.glob(os.path.join(ann_dir, "DOC*.json"))[:12]:
+        for json_path in sorted(glob.glob(os.path.join(ann_dir, "DOC*.json"))):
             try:
                 with open(json_path, "r", encoding="utf-8") as f:
                     meta = json.load(f)
