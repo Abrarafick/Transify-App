@@ -168,28 +168,27 @@ class HandTracker:
             except Exception as e:
                 print(f"[HandTracker] MediaPipe initialization error: {e}")
 
-    def detect(self, frame: np.ndarray):
+    def detect_all(self, frame: np.ndarray) -> List[Any]:
+        """Detects up to 2 hands in the frame, ordered by largest bounding box area first."""
         if self.landmarker is None:
-            return None
+            return []
         import mediapipe as mp
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
         with HandTracker._landmarker_lock:
             result = self.landmarker.detect(mp_image)
         if not result or not result.hand_landmarks:
-            return None
-        if len(result.hand_landmarks) == 1:
-            return result.hand_landmarks[0]
-        # Select active hand with largest bounding area
-        best_hand = result.hand_landmarks[0]
-        max_area = 0.0
-        for hand in result.hand_landmarks:
-            pts = np.array([[p.x, p.y] for p in hand])
-            area = float(np.ptp(pts[:, 0]) * np.ptp(pts[:, 1]))
-            if area > max_area:
-                max_area = area
-                best_hand = hand
-        return best_hand
+            return []
+        hands = list(result.hand_landmarks)
+        hands.sort(
+            key=lambda h: float(np.ptp([p.x for p in h]) * np.ptp([p.y for p in h])),
+            reverse=True
+        )
+        return hands
+
+    def detect(self, frame: np.ndarray):
+        hands = self.detect_all(frame)
+        return hands[0] if hands else None
 
     def close(self):
         if self.landmarker is not None:

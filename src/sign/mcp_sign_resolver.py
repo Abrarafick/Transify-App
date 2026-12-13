@@ -13,7 +13,7 @@ import requests
 
 logger = logging.getLogger("Transify.MCPSignResolver")
 
-DEFAULT_CONFIDENCE_THRESHOLD = 0.96
+DEFAULT_CONFIDENCE_THRESHOLD = 0.90
 MAX_PROCESSING_TIMEOUT_SEC = 1.8  # Strict timeout for instant user experience
 
 
@@ -37,8 +37,8 @@ class MCPSignResolver:
         self.mcp_server_url = os.getenv("MCP_SERVER_URL", "").strip()
 
     def is_low_confidence(self, confidence: float) -> bool:
-        """Checks if confidence drops below 96.0%."""
-        return float(confidence) < self.threshold
+        """Checks if confidence is <= 90.0%."""
+        return float(confidence) <= self.threshold
 
     def resolve(
         self,

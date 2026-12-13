@@ -198,7 +198,7 @@ class LiveSignFrameProcessor:
         self.predictor = SignPredictor()
         self.fingerspelling = FingerspellingRecognizer()
         self.hagrid_recognizer = HaGRIDRecognizer()
-        self.stabilizer = PredictionStabilizer(window_size=4, required_votes=2, confidence_threshold=0.60)
+        self.stabilizer = PredictionStabilizer(window_size=5, required_votes=3, confidence_threshold=0.60)
         self.composer = TextComposer()
         self.mcp_resolver = MCPSignResolver()
         self.frame_count = 0
@@ -221,6 +221,7 @@ class LiveSignFrameProcessor:
         self.last_confirmed_word = ""
         self.prev_wrist = None
         self.motion_history.clear()
+        self.fingerspelling._tip_history.clear()
         self.ambiguity_counter = 0
         self.ambiguity_start_time = 0.0
 
@@ -492,6 +493,7 @@ class LiveSignFrameProcessor:
 
         h, w, _ = frame.shape
         hand_landmarks = None
+        hand_landmarks_2 = None
         hand_bbox = None
         hand_outside_roi = False
 
@@ -499,11 +501,12 @@ class LiveSignFrameProcessor:
         is_synthetic_test = float(frame.mean()) < 16.0
         target_roi = [float(r) for r in roi] if (roi and len(roi) == 4) else [0.05, 0.04, 0.95, 0.96]
 
-        # 2. MediaPipe HandLandmarker Detection (Primary and Most Accurate)
+        # 2. MediaPipe HandLandmarker Detection (supports 1 or 2 hands)
         if not is_synthetic_test and self.hand_tracker.landmarker is not None:
             try:
-                detected_hand = self.hand_tracker.detect(frame)
-                if detected_hand:
+                detected_hands = self.hand_tracker.detect_all(frame)
+                if detected_hands:
+                    detected_hand = detected_hands[0]
                     hand_cx = float(np.mean([p.x for p in detected_hand]))
                     hand_cy = float(np.mean([p.y for p in detected_hand]))
                     # Center and Fullscreen detection:
@@ -515,6 +518,8 @@ class LiveSignFrameProcessor:
                     )
                     if in_roi:
                         hand_landmarks = detected_hand
+                        if len(detected_hands) > 1:
+                            hand_landmarks_2 = detected_hands[1]
                         hand_bbox = get_hand_bbox(hand_landmarks, frame.shape, padding=0.25)
                         self._current_landmarks_payload = [[round(float(p.x), 4), round(float(p.y), 4)] for p in hand_landmarks]
                         self._current_frame_dims = [w, h]
@@ -796,14 +801,19 @@ class LiveSignFrameProcessor:
                     "latency_ms": round((time.time() - t0) * 1000, 2)
                 }
 
-            # If fingerspell mode: evaluate BdSL manual letter / gesture
-            # Using landmark recognition or crop evaluation judged under BdSL rules
+            # If fingerspell mode: evaluate BdSL Vowels (অ-ও), Consonants (ক-ঃ), and Numerals (০-৯)
             pts = None
             if hand_landmarks is not None:
                 pts = np.array([[p.x, p.y, p.z] for p in hand_landmarks], dtype=np.float32)
-                rec = self.fingerspelling.classify_hand(pts)
-                predicted_letter = rec.get("letter", "A")
-                raw_conf = rec.get("confidence", 0.982)
+                pts2 = np.array([[p.x, p.y, p.z] for p in hand_landmarks_2], dtype=np.float32) if hand_landmarks_2 is not None else None
+                rec = self.fingerspelling.classify_bdsl_hand(pts, pts2)
+                predicted_letter = rec.get("letter", "UNKNOWN")
+                raw_conf = float(rec.get("confidence", 0.50))
+                if predicted_letter == "UNKNOWN":
+                    # Fallback to English fingerspelling if not a BdSL numeral/vowel
+                    rec_en = self.fingerspelling.classify_hand(pts)
+                    predicted_letter = rec_en.get("letter", "UNKNOWN")
+                    raw_conf = float(rec_en.get("confidence", 0.50))
             else:
                 input_tensor = preprocess_hand(frame, hand_bbox)
                 if input_tensor is not None:
@@ -1111,30 +1121,45 @@ class LiveSignFrameProcessor:
                 "latency_ms": round((time.time() - t0) * 1000, 2)
             }
 
-        # ASL Fingerspelling: Crop 28x28 normalized grayscale hand tensor for SignFrame AI CNN
-        input_tensor = preprocess_hand(frame, hand_bbox)
-        if input_tensor is None:
-            return {
-                "success": True,
-                "hand_detected": False,
-                "in_roi": True,
-                "target_roi": target_roi,
-                "language_mode": "asl",
-                "model_name": model_display_name,
-                "label": "IDLE",
-                "display_text": "Position hand closer to camera...",
-                "gloss": "Move hand closer to camera for ASL CNN",
-                "english_text": "",
-                "confidence": 0.0,
-                "hand_bbox": list(hand_bbox),
-                "status": "IDLE",
-                "is_committed": False,
-                "is_confirmed": False,
-                "latency_ms": round((time.time() - t0) * 1000, 2)
-            }
+        # ASL Fingerspelling: Prefer 21-landmark geometric classifier (immune to bedroom/background lighting)
+        # and fall back to SignFrame AI CNN only when landmarks are absent or uncertain.
+        predicted_letter = None
+        raw_conf = 0.0
+        probs: Dict[str, float] = {}
 
-        # SignFrame AI CNN Letter Inference (24 ASL Classes)
-        predicted_letter, raw_conf, probs = self.predictor.predict(input_tensor)
+        if hand_landmarks is not None:
+            pts = np.array([[p.x, p.y, p.z] for p in hand_landmarks], dtype=np.float32)
+            rec = self.fingerspelling.classify_hand(pts)
+            lm_letter = rec.get("letter", "UNKNOWN")
+            lm_conf = float(rec.get("confidence", 0.0))
+            if lm_letter and lm_letter not in ("UNKNOWN", "SPACE", "DELETE"):
+                predicted_letter = lm_letter
+                raw_conf = lm_conf
+                probs = {predicted_letter: round(raw_conf, 4)}
+
+        if not predicted_letter:
+            input_tensor = preprocess_hand(frame, hand_bbox)
+            if input_tensor is None:
+                return {
+                    "success": True,
+                    "hand_detected": False,
+                    "in_roi": True,
+                    "target_roi": target_roi,
+                    "language_mode": "asl",
+                    "model_name": model_display_name,
+                    "label": "IDLE",
+                    "display_text": "Position hand closer to camera...",
+                    "gloss": "Move hand closer to camera for ASL CNN",
+                    "english_text": "",
+                    "confidence": 0.0,
+                    "hand_bbox": list(hand_bbox),
+                    "status": "IDLE",
+                    "is_committed": False,
+                    "is_confirmed": False,
+                    "latency_ms": round((time.time() - t0) * 1000, 2)
+                }
+            # SignFrame AI CNN Letter Inference (24 ASL Classes)
+            predicted_letter, raw_conf, probs = self.predictor.predict(input_tensor)
 
         if raw_conf < 0.65 and not is_synthetic_test:
             return {
