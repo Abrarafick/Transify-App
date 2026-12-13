@@ -2224,7 +2224,7 @@ a.rec,
 /* Stage Header Bar */
 .sign-header {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   left: 0;
   right: 0;
   top: 0;
@@ -2508,26 +2508,32 @@ body:has(.stage-fullscreen) main {
   border-radius: 20px;
 }
 
-/* Centered & Fullscreen ROI Focus Box */
+/* Centered & Fullscreen ROI Focus Box — strictly bounded below header and above bottom overlay */
 .roi-box {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(560px, 72%);
-  aspect-ratio: 1 / 0.92;
-  transform: translate(-50%, -50%);
+  top: clamp(124px, 19%, 155px);
+  bottom: 84px;
+  width: min(520px, 74%);
+  max-height: calc(100% - 208px);
+  aspect-ratio: 1 / 0.90;
+  margin: auto;
+  transform: translateX(-50%);
   pointer-events: none;
-  z-index: 4;
+  z-index: 3;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .roi-box.fullscreen-mode {
-  left: 50% !important;
-  top: 50% !important;
-  width: calc(100% - 48px) !important;
-  height: calc(100% - 96px) !important;
+  left: 24px !important;
+  right: 24px !important;
+  top: 120px !important;
+  bottom: 84px !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
   aspect-ratio: unset !important;
-  transform: translate(-50%, -46%) !important;
+  transform: none !important;
 }
 
 .roi-box .br {

@@ -2045,10 +2045,15 @@ var SignPage = window.SignPage = window.TransifySign = {
 
   addTokenToSentence(token) {
     if (!token) return;
-    const clean = token.replace(/_/g, ' ').trim();
+    let clean = token.replace(/_/g, ' ').trim();
+    const ltrMatch = clean.match(/^letter\s+(.+)$/i);
+    if (ltrMatch) {
+      clean = ltrMatch[1].trim();
+    }
     if (!clean || clean.includes('Waiting')) return;
-    // Avoid immediate duplicate word spam
-    if (this.sentenceTokens.length && this.sentenceTokens[this.sentenceTokens.length - 1] === clean) {
+    // Avoid immediate duplicate word spam in Sign/Words mode (allow double letters like LL in Letters mode)
+    const isSingleLetter = clean.length === 1;
+    if (!isSingleLetter && this.sentenceTokens.length && this.sentenceTokens[this.sentenceTokens.length - 1] === clean) {
       return;
     }
     this.sentenceTokens.push(clean);

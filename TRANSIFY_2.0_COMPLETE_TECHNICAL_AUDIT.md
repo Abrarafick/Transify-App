@@ -145,7 +145,15 @@ flowchart LR
     H -->|Yes (<= 0.90)| J["MCPSignResolver (MCP / ChatGPT / Gemini / Local Agent)"]
     I & J --> K["PredictionStabilizer (3/5 frames)"]
     K --> L["JSON Response + 21 Landmarks -> Purple/Gold Canvas"]
+    L -->|One-Shot Lock + Token| M["POST /api/sign/sentence/smooth (SentenceBuilder)"]
+    M --> N["Normalize & Join Letters + MCP/LLM or DP Word Segmentation -> Spaced Sentence"]
 ```
+
+#### 7.1.1 Sentence Assembly & Automatic Word-Spacing Flow (`src/sign/sentence_builder.py`)
+1. **Frontend Token Normalization (`src/frontend/static/app.js`):** `addTokenToSentence()` strips any `"Letter "` prefix (e.g., `"Letter I"` → `"I"`) while preserving consecutive double letters (e.g., `LL`) in `Letters` mode and triggers `POST /api/sign/sentence/smooth`.
+2. **Backend Synthesis & MCP Routing (`SentenceBuilder.smooth_sentence()`):**
+   - **External MCP / LLM Priority:** Checks `MCP_SERVER_URL` (`_smooth_with_mcp_server` via `smooth_sign_sentence`), then `OPENAI_API_KEY` (`_smooth_with_chatgpt`), then `GEMINI_API_KEY` (`_smooth_with_gemini`) to automatically insert word boundaries and construct fluent English.
+   - **Offline Local Word Segmentation (`_smooth_with_local_grammar` + `_segment_spelled_letters`):** Normalizes `"Letter X"` tokens, merges consecutive single-letter tokens into contiguous strings (e.g., `['I','L']` → `'IL'`), and applies minimum-word-count dynamic programming over `_SPELLED_VOCAB` to split multi-word letter sequences into spaced words (e.g., `'ILOVEYOU'` → `'I LOVE YOU'`, `'HOWAREYOU'` → `'HOW ARE YOU'`).
 
 ### 7.2 Optical Braille Recognition Flow
 ```mermaid
@@ -302,7 +310,7 @@ Observed test execution results from this audit session:
 ## 20. Source Code Evidence & File References
 
 - **Backend & MCP:** `src/api/server.py`, `src/api/care_routes.py`, `src/api/chatbot_routes.py`, `src/api/sign_adapter.py`, `src/api/braille_adapter.py`, `src/api/tts_engine.py`, `run_server.py`
-- **Sign ML:** `src/sign/hagrid_recognizer.py`, `src/sign/train_hagrid_model.py`, `src/sign/fingerspelling.py`, `src/sign/live_frame_processor.py`, `src/sign/mcp_sign_resolver.py`, `src/sign/signframe_model.py`, `src/sign/signframe_pipeline.py`
+- **Sign ML:** `src/sign/hagrid_recognizer.py`, `src/sign/train_hagrid_model.py`, `src/sign/fingerspelling.py`, `src/sign/live_frame_processor.py`, `src/sign/mcp_sign_resolver.py`, `src/sign/sentence_builder.py`, `src/sign/signframe_model.py`, `src/sign/signframe_pipeline.py`
 - **Braille ML:** `src/braille/inference.py`, `src/braille/train.py`, `src/braille/quality_assessment.py`, `src/braille/decoder.py`, `src/braille/mcp_chatbot_resolver.py`
 - **Care & Chatbot:** `src/care/triage.py`, `src/care/chronic_care.py`, `src/care/care_anywhere.py`, `src/care/clinical_rag.py`, `src/care/db_care.py`, `src/chatbot/ai_chatbot.py`
 - **Database, Frontend & Config:** `src/database/db.py`, `src/frontend/index.html`, `src/frontend/static/app.js`, `src/frontend/static/styles.css`, `requirements.txt`, `Dockerfile`, `.github/workflows/ci.yml`, `.env.example`
