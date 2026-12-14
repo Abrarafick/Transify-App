@@ -582,53 +582,37 @@ var TransifyApp = window.TransifyApp = Object.assign(window.TransifyApp || {}, {
   initAuthGateway() {
     const authOverlay = document.getElementById('transify-auth-screen');
     const splash = document.getElementById('transify-splash-screen');
-    if (!authOverlay) {
-      if (splash) splash.style.display = 'none';
-      return;
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const forceLogin = urlParams.get('view') === 'login' || urlParams.get('logout') === '1';
-    const isAuthCompleted = urlParams.get('auth_completed') === '1';
-
-    let authUser = null;
-    try {
-      authUser = JSON.parse(localStorage.getItem('transify_auth_user') || 'null');
-    } catch (_) { }
-
-    if (isAuthCompleted && !authUser) {
-      authUser = { name: 'Sarah Ahmed', email: 'demo@transify.ai', provider: 'login' };
-      try {
-        localStorage.setItem('transify_auth_user', JSON.stringify(authUser));
-      } catch (_) { }
-    }
-
-    if ((!authUser && !isAuthCompleted) || forceLogin) {
-      // User is NOT logged in: Show Auth Screen FIRST!
-      if (splash) {
-        splash.style.display = 'none';
-        splash.classList.add('splash-hidden');
-      }
-      authOverlay.style.display = 'flex';
-      authOverlay.classList.remove('auth-hidden');
-      authOverlay.style.pointerEvents = 'auto';
-      authOverlay.style.zIndex = '1000000';
-      this.bindAuthEvents();
-    } else {
-      // Already logged in: Immediately hide auth overlay and show dashboard!
+    if (authOverlay) {
       authOverlay.style.display = 'none';
       authOverlay.classList.add('auth-hidden');
       authOverlay.style.pointerEvents = 'none';
       authOverlay.style.zIndex = '-99999';
-      this.updateProfileUI(authUser || { name: 'Sarah Ahmed', email: 'demo@transify.ai' });
-      if (splash) {
-        splash.style.display = 'none';
-        splash.classList.add('splash-hidden');
-      }
-      this.checkUrlSlide();
     }
-
+    if (splash) {
+      splash.style.display = 'none';
+      splash.classList.add('splash-hidden');
+    }
+    this.updateProfileUI({ name: 'Transify User', email: 'Instant Access • On-device Privacy' });
+    this.ensureDemoSession();
+    this.checkUrlSlide();
     this.bindProfileModal();
+  },
+
+  async ensureDemoSession() {
+    try {
+      const me = await fetch('/api/auth/me', { credentials: 'include' });
+      if (me.ok) return;
+      await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: 'demo@transify.ai',
+          password: 'transify2026demo',
+          remember_me: true
+        })
+      });
+    } catch (_) { }
   },
 
   bindAuthEvents() {
@@ -673,18 +657,8 @@ var TransifyApp = window.TransifyApp = Object.assign(window.TransifyApp || {}, {
     }
   },
 
-  openAuthSheet(mode = 'login') {
-    this._authOpener = document.activeElement;
-    this.switchAuthTab(mode);
-    const sheetContainer = document.getElementById('auth-sheet-container');
-    if (sheetContainer) {
-      sheetContainer.classList.add('active');
-      const emailInput = document.getElementById('input-email');
-      if (emailInput) {
-        setTimeout(() => emailInput.focus(), 30);
-      }
-    }
-    this.hideAuthAlert();
+  openAuthSheet(_mode = 'login') {
+    this.openProfileModal();
   },
 
   closeAuthSheet() {
@@ -5986,15 +5960,7 @@ const EditorialController = {
     }
 
     if (route === 'login') {
-      const welcomed = !!localStorage.getItem('transify.welcomed');
-      route = welcomed ? 'home' : 'welcome';
-      setTimeout(() => {
-        if (window.TransifyApp && window.TransifyApp.openAuthSheet) {
-          window.TransifyApp.openAuthSheet('login');
-        } else if (window.openAuthSheet) {
-          window.openAuthSheet('login');
-        }
-      }, 50);
+      route = 'home';
     }
     if (route === 'care') route = 'care';
     if (route === 'care-intake' || route === 'intake') route = 'care';

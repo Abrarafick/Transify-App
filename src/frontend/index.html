@@ -414,10 +414,10 @@
 
       <!-- Sidebar Spacer & User Account Chip -->
       <span class="sp" aria-hidden="true"></span>
-      <div class="who" id="rail-user-chip" role="button" tabindex="0" aria-label="Account details" title="Sign In">
-        <span class="av" id="rail-user-avatar">GU</span>
+      <div class="who" id="rail-user-chip" role="button" tabindex="0" aria-label="Account and accessibility settings" title="Account &amp; Accessibility">
+        <span class="av" id="rail-user-avatar">TR</span>
         <div class="who-text-wrap">
-          <span class="who-primary-name" id="rail-user-name">Guest</span>
+          <span class="who-primary-name" id="rail-user-name">Transify</span>
           <span class="who-status-sub">On-device</span>
         </div>
       </div>
@@ -692,22 +692,6 @@
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </button>
-              <button type="button" class="btn-welcome-secondary press" id="btn-open-login" data-action="open-auth"
-                data-mode="login">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
-                  style="vertical-align: -2px; margin-right: 6px;">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                  <polyline points="10 17 15 12 10 7"></polyline>
-                  <line x1="15" y1="12" x2="3" y2="12"></line>
-                </svg><span>Log in</span></button>
-            </div>
-            <div class="welcome-links-row">
-              <button type="button" class="welcome-guest-link" id="btn-demo-guest" data-route="home"
-                data-after-route="demo-login">Skip for now</button>
-              <span class="welcome-links-dot" aria-hidden="true">•</span>
-              <button type="button" class="welcome-guest-link" id="btn-open-register" data-action="open-auth"
-                data-mode="signup">Create account</button>
             </div>
 
             <!-- Team Alpha Nexus Copyright Claim -->
@@ -4162,8 +4146,8 @@
                     </svg>
                   </div>
                   <div>
-                    <h2 class="settings-card-title">Account &amp; Credentials</h2>
-                    <p class="settings-card-subtitle">Manage session state, identity, and cloud sync</p>
+                    <h2 class="settings-card-title">Workspace &amp; Privacy Mode</h2>
+                    <p class="settings-card-subtitle">Instant access with on-device privacy</p>
                   </div>
                 </div>
 
@@ -4171,18 +4155,14 @@
                   <div class="settings-user-profile-row">
                     <div class="settings-avatar-badge" id="settings-avatar-initials">TR</div>
                     <div class="settings-user-meta">
-                      <div class="settings-user-name" id="settings-user-name">Guest User</div>
-                      <div class="settings-user-email" id="settings-user-email">Offline local storage mode</div>
+                      <div class="settings-user-name" id="settings-user-name">Transify User</div>
+                      <div class="settings-user-email" id="settings-user-email">Instant access • No login required</div>
                       <div class="settings-status-pill" id="settings-session-status">
                         <span class="status-dot"></span>
-                        <span>Offline Edge Mode (Private)</span>
+                        <span>On-Device Mode (Private)</span>
                       </div>
                     </div>
                   </div>
-                  <button type="button" id="btn-settings-auth" class="btn-settings-auth-action press"
-                    data-action="settings-auth-action">
-                    Sign In / Register
-                  </button>
                 </div>
               </div>
 
@@ -5297,94 +5277,6 @@
     </nav>
   </aside>
 
-  <!-- ==========================================================================
-       AUTHENTICATION SHEET MODAL (Login & Sign Up)
-       ========================================================================== -->
-  <div class="auth-sheet-container" id="auth-sheet-container" role="dialog" aria-modal="true"
-    aria-label="Sign In or Sign Up">
-    <div class="auth-sheet-backdrop" id="auth-sheet-backdrop" data-action="close-auth"></div>
-    <div class="auth-sheet-card" id="auth-sheet-card">
-      <div class="auth-card-header">
-        <div>
-          <h2 class="auth-card-title" id="auth-heading-title">Welcome Back!</h2>
-          <p style="margin: 4px 0 0; color: var(--text-2); font-size: 14px;" id="auth-heading-subtitle">Sign in to your
-            Transify account</p>
-        </div>
-        <button type="button" class="btn-outline-dark press"
-          style="border: none; font-size: 20px; font-weight: 700; color: var(--text-2);" data-action="close-auth"
-          aria-label="Close form">×</button>
-      </div>
-
-      <div class="auth-tabs-row" role="tablist">
-        <button type="button" class="auth-tab-btn active" id="tab-login" role="tab" aria-selected="true">Login</button>
-        <button type="button" class="auth-tab-btn" id="tab-signup" role="tab" aria-selected="false">Sign Up</button>
-      </div>
-
-      <div id="auth-alert" style="display: none; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 600;"
-        role="alert"></div>
-
-      <form id="auth-form" data-action="auth-form-submit">
-        <div class="auth-input-group">
-          <div id="group-fullname" style="display: none;">
-            <input type="text" id="input-fullname" class="auth-text-input" placeholder="Full name">
-          </div>
-          <input type="email" id="input-email" class="auth-text-input" placeholder="Email address" required>
-          <div style="position: relative;">
-            <input type="password" id="input-password" class="auth-text-input" placeholder="Password" required>
-            <button type="button" id="eye-icon" data-action="auth-toggle-password"
-              style="position: absolute; right: 12px; top: 14px; background: none; border: none; color: var(--text-2); font-size: 14px; font-weight: 600; cursor: pointer;">Show</button>
-          </div>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0;">
-          <label
-            style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); cursor: pointer;">
-            <input type="checkbox" id="remember-me" checked>
-            <span id="remember-label-text">Remember me</span>
-          </label>
-          <a href="javascript:void(0)" id="forgot-password-link" role="button"
-            style="font-size: 14px; color: var(--violet); font-weight: 600;" data-action="auth-forgot-password">Forgot
-            password?</a>
-        </div>
-
-        <button type="submit" class="auth-submit-btn press" id="auth-submit-btn" style="width: 100%;">
-          <span id="btn-text">Sign In</span>
-        </button>
-
-        <!-- Divider -->
-        <div class="auth-split-line"
-          style="display: flex; align-items: center; text-align: center; margin: 12px 0; color: var(--text-3); font-size: 13px;">
-          <span style="flex: 1; border-bottom: 1px solid var(--line);"></span>
-          <span style="padding: 0 10px; font-weight: 600;">or continue with</span>
-          <span style="flex: 1; border-bottom: 1px solid var(--line);"></span>
-        </div>
-
-        <!-- Continue with Google Social Button -->
-        <button type="button" class="auth-google-action press" id="google-login-btn" data-action="google-login"
-          style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-1, #fff); color: var(--text-1); font-size: 14.5px; font-weight: 700; cursor: pointer; transition: background 0.2s, border-color 0.2s;">
-          <svg viewBox="0 0 24 24" width="20" height="20" style="flex-shrink: 0;">
-            <path fill="#4285F4"
-              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-            <path fill="#34A853"
-              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-            <path fill="#FBBC05"
-              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-            <path fill="#EA4335"
-              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-          </svg>
-          <span>Continue with Google</span>
-        </button>
-
-        <div style="text-align: center; margin-top: 14px; font-size: 14px; color: var(--text-2);">
-          <span id="switch-prompt-text">Don't have an account?</span>
-          <a href="javascript:void(0)" id="switch-prompt-link" role="button"
-            style="color: var(--violet); font-weight: 700; margin-left: 4px;" data-action="auth-switch-tab"
-            data-tab-id="tab-signup">Create one</a>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Telemetry & Dashboard Hidden Structural Elements -->
   <div id="dashboard-container" style="display: none;" aria-hidden="true">
     <div id="system-status-badge">System Healthy</div>
@@ -5425,14 +5317,10 @@
         <div class="profile-section-card user-card">
           <div class="user-info-row">
             <div class="user-meta-col">
-              <span class="profile-meta-label">Signed in as</span>
-              <div class="profile-name" id="profile-name-text">Guest User</div>
-              <div class="profile-email" id="profile-email-text">Offline Edge Session</div>
+              <span class="profile-meta-label">Active Mode</span>
+              <div class="profile-name" id="profile-name-text">Transify User</div>
+              <div class="profile-email" id="profile-email-text">Instant Access • On-device Privacy</div>
             </div>
-            <button type="button" class="btn-profile-auth press" id="btn-profile-auth-action"
-              data-action="profile-auth-action">
-              Sign In
-            </button>
           </div>
         </div>
 

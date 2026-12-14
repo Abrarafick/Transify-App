@@ -88,3 +88,6 @@ data/backups/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Large rendered video files (>100MB GitHub limit)
+TRANSIFY_BEYOND_WORDS_FILM/output/*.mp4
