@@ -602,7 +602,8 @@ var TransifyApp = window.TransifyApp = Object.assign(window.TransifyApp || {}, {
     try {
       const me = await fetch('/api/auth/me', { credentials: 'include' });
       if (me.ok) return;
-      await fetch('/api/auth/login', {
+
+      const loginRes = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -610,6 +611,34 @@ var TransifyApp = window.TransifyApp = Object.assign(window.TransifyApp || {}, {
           email: 'demo@transify.ai',
           password: 'transify2026demo',
           remember_me: true
+        })
+      });
+      if (loginRes.ok) return;
+
+      const regRes = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          name: 'Transify User',
+          email: 'demo@transify.ai',
+          password: 'transify2026demo',
+          consent_terms: true
+        })
+      });
+      if (regRes.ok) return;
+
+      // Fallback to a per-browser local guest session if demo account exists with another password
+      const randId = Math.random().toString(36).slice(2, 10);
+      await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          name: 'Transify User',
+          email: `user.${randId}@transify.local`,
+          password: `Tr@${randId}2026!`,
+          consent_terms: true
         })
       });
     } catch (_) { }
