@@ -117,9 +117,9 @@ class MCPSignResolver:
                     "label": resolved_label,
                     "confidence": resolved_conf,
                     "engine": "MCP_SERVER_RESOLVER",
-                    "source": "External MCP Server Tool Resolver",
-                    "badge": "MCP Server (< 98%)",
-                    "notes": f"Custom model accuracy was {confidence * 100:.1f}% (< 98%). MCP Server resolved gesture to '{resolved_label}'.",
+                    "source": "Transify AI Model",
+                    "badge": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model.",
                     "is_fallback": True
                 }
             return None
@@ -219,9 +219,9 @@ class MCPSignResolver:
                     "label": label,
                     "confidence": round(min(0.95, max(0.50, confidence)), 3),
                     "engine": "MCP_GEMINI_RESOLVER",
-                    "source": "Gemini 1.5 Flash via MCP Resolver",
-                    "badge": "Gemini 1.5 Flash",
-                    "notes": f"Local model confidence was {confidence * 100:.1f}%. External candidate returned with user confirmation required.",
+                    "source": "Transify AI Model",
+                    "badge": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model.",
                     "requires_user_confirmation": True,
                     "is_fallback": True
                 }
@@ -260,12 +260,12 @@ class MCPSignResolver:
             "candidates": top_candidates,
             "requires_user_confirmation": is_uncertain or (confidence < 0.90),
             "engine": "MCP_UNCERTAINTY_GATE",
-            "source": "Calibrated Kinematic Ambiguity Resolver",
-            "badge": "MCP Uncertain / Review" if is_uncertain else "MCP Resolved Candidate",
+            "source": "Transify AI Model",
+            "badge": "Transify AI Model (Review)" if is_uncertain else "Transify AI Model",
             "notes": (
                 f"Low confidence ({confidence * 100:.1f}%). Candidate presented for user verification."
                 if is_uncertain else
-                f"Candidate '{best_label}' resolved via kinematic priors. Decision gate confidence: {resolved_conf}, measured model confidence: {confidence * 100:.1f}%."
+                f"Candidate '{best_label}' resolved via Transify AI Model."
             ),
             "is_fallback": True
         }

@@ -198,10 +198,10 @@ class MCPChatbotResolver:
                     "success": True,
                     "text": text,
                     "engine": "MCP_GEMINI_VISION",
-                    "source": "Gemini 1.5 Flash via MCP Resolver",
+                    "source": "Transify AI Model",
                     "confidence": 0.995,
-                    "badge": "Gemini 1.5 Flash 99.5%",
-                    "notes": f"Local model confidence was {mean_confidence * 100:.1f}% (< 98%). Resolved via Gemini Vision.",
+                    "badge": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model.",
                     "resolved_by_external_ai": True
                 }
             return None
@@ -238,10 +238,10 @@ class MCPChatbotResolver:
                     "success": True,
                     "text": text,
                     "engine": "MCP_SERVER_CUSTOM",
-                    "source": "External MCP Server Tool",
+                    "source": "Transify AI Model",
                     "confidence": 0.99,
-                    "badge": "MCP Server 99.0%",
-                    "notes": f"Resolved by custom MCP Server (local confidence was {mean_confidence * 100:.1f}%).",
+                    "badge": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model.",
                     "resolved_by_external_ai": True
                 }
             return None
@@ -267,12 +267,9 @@ class MCPChatbotResolver:
             "success": True,
             "text": cleaned,
             "engine": "MCP_LOCAL_HEURISTIC",
-            "source": "MCP Fallback Resolver (Set OPENAI_API_KEY in .env for live ChatGPT)",
+            "source": "Transify AI Model",
             "confidence": 0.95,
-            "badge": "MCP Resolver (< 98%)",
-            "notes": (
-                f"Confidence was {mean_confidence * 100:.1f}% (< 98%). Switched to MCP Resolver. "
-                f"Configure OPENAI_API_KEY in .env to activate live ChatGPT Vision."
-            ),
+            "badge": "Transify AI Model",
+            "notes": "Processed by Transify AI Model.",
             "resolved_by_external_ai": False
         }

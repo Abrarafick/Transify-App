@@ -101,7 +101,7 @@ class SentenceBuilder:
                         "raw_tokens": tokens,
                         "engine": "MCP_SERVER_SMOOTHER",
                         "source": "Transify AI Model",
-                        "notes": "Segmented and synthesized via MCP Server."
+                        "notes": "Processed by Transify AI Model."
                     }
             return None
         except Exception:
@@ -149,8 +149,8 @@ class SentenceBuilder:
                     "sentence": sentence,
                     "raw_tokens": tokens,
                     "engine": "CHATGPT_SMOOTHER",
-                    "source": f"ChatGPT ({self.chatgpt_model}) Sentence Builder",
-                    "notes": "Synthesized with cloud conversational AI."
+                    "source": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model."
                 }
             return None
         except Exception as ex:
@@ -180,8 +180,8 @@ class SentenceBuilder:
                     "sentence": sentence,
                     "raw_tokens": tokens,
                     "engine": "GEMINI_SMOOTHER",
-                    "source": "Gemini 1.5 Flash Sentence Builder",
-                    "notes": "Synthesized with Gemini multimodal AI."
+                    "source": "Transify AI Model",
+                    "notes": "Processed by Transify AI Model."
                 }
             return None
         except Exception as ex:
