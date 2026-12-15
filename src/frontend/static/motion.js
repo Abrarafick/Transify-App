@@ -1,5 +1,5 @@
 /**
- * Transify 2.0 — Motion, Micro-Interactions, & Shell Animation System
+ * Transify — Motion, Micro-Interactions, & Shell Animation System
  * Source of Truth: DESIGN_BRIEF.md & reference/transify-full.html
  * WCAG 2.1 AAA Compliant | Strict Reduced Motion Support
  */
@@ -200,7 +200,7 @@
     bootEl.style.display = 'grid';
 
     const statusLines = [
-      'TRANSIFY 2.0 INITIALIZING NEURAL CORE...',
+      'TRANSIFY INITIALIZING NEURAL CORE...',
       'LOADING VISION PIPELINE (21 LANDMARKS)...',
       'SYNCHRONIZING EMBOSSED BRAILLE MATRIX...',
       'ZERO AUTO-AUDIO PRIVACY INVARIANT SECURED...',

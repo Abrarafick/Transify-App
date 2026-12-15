@@ -171,7 +171,7 @@ window.exportSettingsData = function () {
   let profData = {};
   try { profData = JSON.parse(localStorage.getItem('transify_user_profile') || '{}'); } catch (_) { }
   const dump = {
-    app: 'Transify 2.0',
+    app: 'Transify',
     exported_at: new Date().toISOString(),
     profile: profData,
     preferences: {
@@ -212,7 +212,7 @@ window.clearActivityHistory = async function () {
 
 window.copySystemDiagnostics = function () {
   const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  const diagInfo = `Transify 2.0 Diagnostics\nTimestamp: ${new Date().toISOString()}\nPlatform: ${navigator.platform || 'Linux'}\nResolution: ${window.innerWidth}x${window.innerHeight}\nTheme: ${curTheme}\nConnection: ${navigator.onLine ? 'Online' : 'Offline'}\nMediaPipe Vision: Available (0.10.14 WebAssembly)\nSpeech: Zero Auto-Audio Policy`;
+  const diagInfo = `Transify Diagnostics\nTimestamp: ${new Date().toISOString()}\nPlatform: ${navigator.platform || 'Linux'}\nResolution: ${window.innerWidth}x${window.innerHeight}\nTheme: ${curTheme}\nConnection: ${navigator.onLine ? 'Online' : 'Offline'}\nMediaPipe Vision: Available (0.10.14 WebAssembly)\nSpeech: Zero Auto-Audio Policy`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(diagInfo).then(() => {
       if (window.TransifyApp && window.TransifyApp.showToast) {
@@ -5611,7 +5611,7 @@ var ChatbotPage = window.ChatbotPage = {
 };
 
 // ============================================================================
-// 9. TRANSIFY 2.0 EDITORIAL CONTROLLER (Pixel-Exact Navigation & Interactions)
+// 9. TRANSIFY EDITORIAL CONTROLLER (Pixel-Exact Navigation & Interactions)
 // ============================================================================
 
 const EditorialController = {
@@ -5741,7 +5741,7 @@ const EditorialController = {
     const statusEl = document.getElementById('boot-status-text');
 
     const steps = [
-      { pct: 20, msg: 'BOOTING TRANSIFY NEURAL CORE 2.0...' },
+      { pct: 20, msg: 'BOOTING TRANSIFY NEURAL CORE...' },
       { pct: 50, msg: 'LOADING MEDIAPIPE VISION SIMD PIPELINE...' },
       { pct: 75, msg: 'ENFORCING ZERO AUTO-AUDIO PRIVACY...' },
       { pct: 90, msg: 'SYNCING CLINICAL SAFETY TRIAGE PROTOCOLS...' },
@@ -5998,22 +5998,22 @@ const EditorialController = {
 
     // Dynamic browser tab title (No "Vite" or "React")
     const pageTitles = {
-      home: 'Transify 2.0 | Multimodal Assistive Communication & Care',
-      sign: 'Sign Language Translator | Transify 2.0',
-      braille: 'Optical Braille Scanner & Studio | Transify 2.0',
-      stt: 'Voice Hub & Speech Studio | Transify 2.0',
-      tts: 'Voice Hub & Speech Studio | Transify 2.0',
-      phrases: 'Expressive Phrases & Emergency AAC | Transify 2.0',
-      care: 'Clinical Symptom Triage & Care | Transify 2.0',
-      chat: 'Transify AI Assistant & Clinical Knowledge | Transify 2.0',
-      settings: 'Settings & Compliance Center | Transify 2.0',
-      welcome: 'Welcome to Transify 2.0 | Accessible Communication'
+      home: 'Transify | Multimodal Assistive Communication & Care',
+      sign: 'Sign Language Translator | Transify',
+      braille: 'Optical Braille Scanner & Studio | Transify',
+      stt: 'Voice Hub & Speech Studio | Transify',
+      tts: 'Voice Hub & Speech Studio | Transify',
+      phrases: 'Expressive Phrases & Emergency AAC | Transify',
+      care: 'Clinical Symptom Triage & Care | Transify',
+      chat: 'Transify AI Assistant & Clinical Knowledge | Transify',
+      settings: 'Settings & Compliance Center | Transify',
+      welcome: 'Welcome to Transify | Accessible Communication'
     };
-    document.title = pageTitles[route] || 'Transify 2.0 | Multimodal Assistive Platform';
+    document.title = pageTitles[route] || 'Transify | Multimodal Assistive Platform';
 
     // Dynamic Meta Description for SEO
     const pageMeta = {
-      home: 'Experience real-time sign language translation, optical Braille recognition, speech transcription, and accessible AAC communication with Transify 2.0.',
+      home: 'Experience real-time sign language translation, optical Braille recognition, speech transcription, and accessible AAC communication with Transify.',
       sign: 'Translate Bangladeshi (BdSL) and American (ASL) sign language in real-time using edge machine learning and camera hand tracking.',
       braille: 'Scan, inspect, translate and generate 6-dot tactile Braille in English UEB and Bengali Bharati with optical recognition.',
       stt: 'High-accuracy speech-to-text transcription and text-to-speech engine with live decibel VU meter and privacy-preserving audio.',
@@ -6022,7 +6022,7 @@ const EditorialController = {
       care: 'Emergency medical triage, clinical protocol assessment, and multi-specialty care pathways with WHO guidance.',
       chat: 'AI clinical and assistive communication assistant powered by Gemini 2.5 Flash with structured responses and citations.',
       settings: 'Manage privacy preferences, accessibility scaling, audio thresholds, legal policies, and zero auto-audio compliance.',
-      welcome: 'Transify 2.0 - Inclusive assistive AI, optical Braille scanning, sign language detection, and clinical care.'
+      welcome: 'Transify - Inclusive assistive AI, optical Braille scanning, sign language detection, and clinical care.'
     };
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && pageMeta[route]) {
@@ -6972,7 +6972,7 @@ const EditorialController = {
     if (diagBtn) {
       diagBtn.addEventListener('click', () => {
         const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        const diagInfo = `Transify 2.0 Diagnostics\nTimestamp: ${new Date().toISOString()}\nPlatform: ${navigator.platform || 'Linux'}\nResolution: ${window.innerWidth}x${window.innerHeight}\nTheme: ${curTheme}\nConnection: ${navigator.onLine ? 'Online' : 'Offline'}\nMediaPipe Vision: Available (0.10.14 WebAssembly)\nSpeech: Zero Auto-Audio Policy`;
+        const diagInfo = `Transify Diagnostics\nTimestamp: ${new Date().toISOString()}\nPlatform: ${navigator.platform || 'Linux'}\nResolution: ${window.innerWidth}x${window.innerHeight}\nTheme: ${curTheme}\nConnection: ${navigator.onLine ? 'Online' : 'Offline'}\nMediaPipe Vision: Available (0.10.14 WebAssembly)\nSpeech: Zero Auto-Audio Policy`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(diagInfo).then(() => {
             if (window.TransifyApp && window.TransifyApp.showToast) {
@@ -6994,7 +6994,7 @@ const EditorialController = {
         let profData = {};
         try { profData = JSON.parse(localStorage.getItem('transify_user_profile') || '{}'); } catch (_) { }
         const dump = {
-          app: 'Transify 2.0',
+          app: 'Transify',
           exported_at: new Date().toISOString(),
           profile: profData,
           preferences: {
