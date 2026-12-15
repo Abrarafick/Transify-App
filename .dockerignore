@@ -20,5 +20,6 @@ QA-REPORT/
 .gradle/
 data/audio_cache/*
 data/sign/raw/*
-data/braille/raw/*
+data/braille/raw/DOC00[2-8]*
+data/braille/raw/DOC010*
 *.log
