@@ -318,11 +318,9 @@ def test_direct_routes_redirect_and_zero_csp_violations(live_server, route, expe
                 assert "view-home" in ui_state["active_views"], f"Expected view-home active for /dashboard, got {ui_state['active_views']}"
                 assert ui_state["home_bento_visible"], "Expected .home-bento visible for /dashboard"
             elif route == "/login":
-                assert "view-welcome" in ui_state["active_views"] or "view-home" in ui_state["active_views"], (
-                    f"Expected view-welcome or view-home active under /login, got {ui_state['active_views']}"
+                assert "view-home" in ui_state["active_views"] or "view-welcome" in ui_state["active_views"], (
+                    f"Expected view-home or view-welcome active under /login (login UI removed), got {ui_state['active_views']}"
                 )
-                assert ui_state["auth_sheet_active"], "Expected #auth-sheet-container.active for /login"
-                assert ui_state["email_visible"], "Expected #input-email visible for /login"
 
             # 3. No CSP violations occurred
             recorded_violations = page.evaluate("() => window.__csp_violations || []")

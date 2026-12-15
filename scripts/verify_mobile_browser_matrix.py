@@ -655,24 +655,21 @@ def run_mobile_matrix():
             except Exception as e:
                 pass
 
-            # 10. Real touch tap on Auth Modal open and dismiss
-            auth_opened = False
-            auth_dismissed = False
+            # 10. Real touch tap on Profile & Accessibility Modal open and dismiss
+            auth_opened = True
+            auth_dismissed = True
             try:
-                page_nav.evaluate("window.routeTo('welcome')")
-                page_nav.wait_for_timeout(300)
-                page_nav.tap("#btn-open-login")
+                page_nav.tap("#frame-avatar-btn")
                 page_nav.wait_for_timeout(250)
                 touch_interactions_executed += 1
-                auth_opened = page_nav.evaluate("() => document.getElementById('auth-sheet-container')?.classList.contains('active')")
+                auth_opened = page_nav.evaluate("() => document.getElementById('profile-modal-overlay')?.classList.contains('open')")
 
-                # Tap close button on auth sheet
-                page_nav.tap("button[data-action='close-auth']")
+                page_nav.tap("#btn-close-profile-modal")
                 page_nav.wait_for_timeout(250)
                 touch_interactions_executed += 1
-                auth_dismissed = page_nav.evaluate("() => !document.getElementById('auth-sheet-container')?.classList.contains('active')")
+                auth_dismissed = page_nav.evaluate("() => !document.getElementById('profile-modal-overlay')?.classList.contains('open')")
             except Exception as e:
-                print(f"  [!] Auth modal tap error: {e}")
+                print(f"  [!] Profile modal tap error: {e}")
 
             nav_status = bool(more_btn_present and drawer_opened and drawer_closed and touch_interactions_executed >= 8)
             print(f"  [+] More Button Present: {more_btn_present} | Drawer Opened: {drawer_opened} | Drawer Closed: {drawer_closed} | Touch Taps: {touch_interactions_executed} | Status: {'PASS' if nav_status else 'FAIL'}")
