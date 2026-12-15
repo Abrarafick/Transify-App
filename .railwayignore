@@ -19,7 +19,8 @@ design-reference/
 android/
 QA-REPORT/
 data/sign/raw/
-data/braille/raw/
+data/braille/raw/DOC00[2-8]*
+data/braille/raw/DOC010*
 data/audio_cache/
 data/backups/
 *.log
