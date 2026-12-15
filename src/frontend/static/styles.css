@@ -15354,4 +15354,101 @@ body[data-theme="light"] {
     padding: 8px 10px !important;
     font-size: 12.5px !important;
   }
+
+  /* 8. Sign Translator Mobile Layout: prevent header/controls from overlapping ROI & camera prompt */
+  #sign-stage-container.sign-stage {
+    min-height: 430px !important;
+    height: auto !important;
+    padding: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+
+  #sign-stage-container .sign-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    z-index: 15 !important;
+  }
+
+  #sign-stage-container .sign-header-left {
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  #sign-stage-container .sign-h1 {
+    font-size: 18px !important;
+  }
+
+  #sign-stage-container .sign-header-right {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+
+  #sign-stage-container .sign-header-right button,
+  #sign-stage-container .sign-header-right .lang-segmented {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+
+  #sign-stage-container .camera-overlay {
+    position: relative !important;
+    inset: auto !important;
+    padding: 18px 12px !important;
+    min-height: 240px !important;
+    background: transparent !important;
+  }
+
+  #sign-stage-container .camera-overlay-content svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #sign-stage-container .camera-overlay-title {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+
+  #sign-stage-container .roi-box {
+    top: auto !important;
+    bottom: 18px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 78% !important;
+    height: 230px !important;
+  }
+
+  .sign-result-panel {
+    padding: 16px 14px 86px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 9. Keep floating FABs from covering action buttons on inner tool pages on mobile */
+  #floating-chat-btn {
+    width: 44px !important;
+    height: 44px !important;
+    bottom: calc(var(--bottom-nav-h, 56px) + 10px) !important;
+    right: 10px !important;
+  }
+
+  body:has(#view-sign.active) #floating-chat-btn,
+  body:has(#view-braille.active) #floating-chat-btn,
+  body:has(#view-voice.active) #floating-chat-btn,
+  body:has(#view-care.active) #floating-chat-btn,
+  body:has(#view-chat.active) #floating-chat-btn,
+  #floating-quick-actions {
+    display: none !important;
+  }
 }
