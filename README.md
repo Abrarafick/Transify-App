@@ -6,6 +6,17 @@
 
 ---
 
+## 🎬 Transify 2.0 — Final Film
+
+Watch the official **Transify 2.0** showcase film demonstrating live Sign Language translation (ASL & BdSL), Optical Braille Recognition, Speech-to-Text / Text-to-Speech, Transify Care clinical triage, and the offline-first AI Chatbot:
+
+- **Watch / Download Final Film:** [TRANSIFY_2_0_FINAL_FILM.mp4](pitch-production/TRANSIFY_2_0_FINAL_FILM.mp4) (`1920×1080` Full HD · `24 fps` · `H.264 / AAC` · `2m 49s`)
+- **Production Assets:** [Storyboard](pitch-production/storyboard.md) · [Narration](pitch-production/narration.md) · [Demo Script](pitch-production/demo-script.md)
+
+<video src="https://github.com/Abrarafick/Transify-App/raw/main/pitch-production/TRANSIFY_2_0_FINAL_FILM.mp4" controls width="100%"></video>
+
+---
+
 ## 🌟 Executive Overview
 
 **Transify 2.0** is an all-in-one, multi-modal assistive communication and clinical decision-support platform engineered to empower individuals who are Deaf, hard-of-hearing, blind, visually impaired, non-verbal, or managing chronic conditions.
@@ -222,6 +233,14 @@ Transify_2.0/
 - **Screen Reader Announcements:** Dedicated `aria-live="polite"` regions for real-time auditory notifications.
 - **Zero Heavy Frameworks:** Pure vanilla JavaScript and modular CSS for lightweight, zero-latency execution.
 - **Privacy-First:** Translations, medical inquiries, and sessions remain strictly protected.
+
+---
+
+## 👥 Team Alpha Nexus — Contributors
+
+- **Team:** **Alpha Nexus**
+- **Saharia Hassan Safin** ([Safin313-REBORN](https://github.com/Safin313-REBORN)) — Development, Deployment, Security Hardening, Showcase Film & Full-Stack Integration
+- **Md. Abrar Afick Saad** ([Abrarafick](https://github.com/Abrarafick)) — Development, Core Transify App Architecture, ML Pipelines & Documentation
 
 ---
 
